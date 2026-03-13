@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tegveer Singh · portfolio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f5f9ff;
+            color: #1a2639;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0,20,50,0.25);
+            padding: 2.5rem 2rem;
+        }
+
+        /* headings */
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #0b2b4e, #2b5876);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.25rem;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            margin-top: 2.2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 4px solid #e0eafc;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-title i {
+            color: #2b5876;
+            font-size: 2rem;
+            width: 2.2rem;
+        }
+
+        /* cards & layout */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: center;
+            background: #f0f6fe;
+            border-radius: 2rem;
+            padding: 2rem 2.2rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .about-text {
+            flex: 2 1 300px;
+        }
+        .about-text p {
+            font-size: 1.2rem;
+            margin: 1rem 0 0.25rem;
+            max-width: 600px;
+        }
+        .about-highlight {
+            background: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 500;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            margin-top: 0.8rem;
+        }
+        .about-highlight i {
+            margin-right: 8px;
+            color: #2b5876;
+        }
+
+        .photo-frame {
+            flex: 1 1 200px;
+            display: flex;
+            justify-content: center;
+        }
+        .professional-photo {
+            width: 100%;
+            max-width: 260px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 50% 30% 50% 30% / 40% 50% 40% 50%;
+            box-shadow: 16px 16px 0 -4px #d9e9ff, 0 20px 30px -10px rgba(0,50,80,0.2);
+            border: 4px solid white;
+            background: #bdd3f0;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card, .cert-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.6rem 1.5rem 1.8rem;
+            box-shadow: 0 12px 28px -8px rgba(28, 52, 84, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.25s;
+            border: 1px solid #eef4fd;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover, .cert-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px -12px #1e3c5f33;
+            border-color: #cddff5;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 170px;
+            border-radius: 1.2rem;
+            background: #d3e2f7;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #345a82;
+            font-size: 1rem;
+            font-weight: 500;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.03), 0 6px 12px rgba(58,78,105,0.1);
+        }
+
+        .card-img i {
+            font-size: 3rem;
+            opacity: 0.5;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .project-card .tools {
+            font-size: 0.9rem;
+            background: #ecf3fc;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 0.7rem 0 0.5rem;
+            color: #1d3a5c;
+            font-weight: 500;
+        }
+        .project-card p {
+            color: #2d3f5e;
+            margin: 0.25rem 0;
+        }
+        .project-card .results {
+            margin-top: 0.5rem;
+            font-weight: 500;
+            border-left: 4px solid #5787b3;
+            padding-left: 0.8rem;
+            background: #f6faff;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .cert-card {
+            text-align: left;
+        }
+        .cert-card .cert-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 0.3rem 0 0.2rem;
+        }
+        .cert-card .issuer {
+            color: #4d627a;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .cert-badge {
+            margin-top: 0.6rem;
+            background: #e9f0fb;
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1d3b5e;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-social-wrapper {
+            background: linear-gradient(120deg, #f2f8ff, #ffffff);
+            border-radius: 2rem;
+            padding: 2rem 2rem 1.8rem;
+            margin: 2.5rem 0 0.5rem;
+            border: 1px solid #dbe8fd;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem 3rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem 2.5rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: white;
+            padding: 0.6rem 1.5rem 0.6rem 1.2rem;
+            border-radius: 60px;
+            box-shadow: 0 6px 14px #e1ecfe;
+        }
+        .contact-item i {
+            font-size: 1.4rem;
+            width: 2rem;
+            color: #1e4f7a;
+        }
+        .contact-item span {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.2rem;
+            height: 3.2rem;
+            border-radius: 50%;
+            background: white;
+            color: #1a3d62;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 16px -6px #b7d0eb;
+            transition: all 0.15s;
+            text-decoration: none;
+            border: 1px solid white;
+        }
+        .social-icon:hover {
+            background: #1a3d62;
+            color: white;
+            transform: scale(1.1);
+            border-color: #1a3d62;
+        }
+
+        .other-platforms {
+            margin-top: 1.4rem;
+            font-size: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2rem;
+            border-top: 1px dashed #bed3f0;
+            padding-top: 1.2rem;
+        }
+        .other-platforms a {
+            text-decoration: none;
+            color: #2b4b75;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #eaf2fc;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+        }
+        .other-platforms a i {
+            font-size: 1.2rem;
+        }
+
+        .image-note {
+            margin-top: 2rem;
+            font-size: 0.95rem;
+            color: #5f6f87;
+            background: #e7f0fd;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            display: inline-block;
+        }
+        hr {
+            border: none;
+            border-top: 2px dashed #c2d8f5;
+            margin: 2rem 0 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 1.8rem 1.2rem; }
+            h1 { font-size: 2.2rem; }
+            .contact-item { width: 100%; }
+            .social-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        <h1>Tegveer Singh</h1>
+        <div style="background: #e4efff; padding: 0.3rem 1.5rem; border-radius: 40px;">
+            <i class="fas fa-laptop-code" style="margin-right: 8px;"></i> portfolio
+        </div>
+    </div>
+
+    <div class="section-title">
+        <i class="fas fa-user-astronaut"></i> 
+        <span>About me</span>
+    </div>
+    <div class="about-grid">
+        <div class="about-text">
+            <p style="font-size: 1.6rem; font-weight: 500; margin-bottom: 0.2rem;">👋 Hi, I'm Tegveer</p>
+            <p><strong>Short bio:</strong> I'm a passionate creator with a love for clean code and meaningful design. I enjoy turning ideas into digital experiences and constantly challenge myself to learn new tools. Based in Canada, I focus on front-end development, problem-solving, and building projects that make a difference.</p>
+            <div class="about-highlight">
+                <i class="fas fa-map-pin"></i> open to collaborations & opportunities
+            </div>
+        </div>
+        <div class="photo-frame">
+            <img class="professional-photo" src="tegveerpfp.jpeg" alt="Tegveer Singh professional headshot">
+        </div>
+    </div>
+
+    <div class="section-title">
+        <i class="fas fa-briefcase"></i>
+        <span>My work · projects</span>
+    </div>
+    <div class="card-grid">
+        <div class="project-card">
+            <div class="card-img" style="background: #b9d2f0; color: #1e3f64;">
+                <img src="project1.jpeg" alt="Project 1 preview" style="width:100%; height:100%; object-fit:cover; border-radius:1.2rem;">
+            </div>
+            <h3>Montreal in 5 Stops – Travel Guide Project</h3>
+            <div class="tools">Map Design · Travel Research · Visual Storytelling</div>
+            <p><strong>Description:</strong> A visual travel guide highlighting five iconic locations in Montreal for visitors who want to explore the city quickly. The project combines map illustration and short descriptions to present major landmarks including Mount Royal Park, the Montreal Museum of Fine Arts, Notre-Dame Basilica, and the Montreal Botanical Garden.</p>
+            <p class="results"><i class="fas fa-map-marker-alt"></i> Results: Created an easy-to-read travel map that simplifies city exploration and helps tourists identify key attractions within a short itinerary.</p>
+            </div>
+        <div class="project-card">
+    <div class="card-img" style="padding:0; overflow:hidden; background:#000;">
+        <video width="100%" height="170" controls style="border-radius:1.2rem; object-fit:cover;">
+            <source src="project2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <h3>Digital Media Project – Visual Content Creation</h3>
+<div class="tools">Photography · Visual Design · Digital Editing</div>
+<p><strong>Description:</strong> This project focused on creating visual digital content by analyzing and designing images for communication purposes. The goal was to understand how visual elements such as composition, color, and layout influence how audiences interpret media.</p>
+<p class="results"><i class="fas fa-image"></i> Results: Developed a visually engaging media piece that demonstrates how design principles and storytelling can improve audience engagement.</p>
+</div>
+
+        <div class="project-card">
+    <div class="card-img" style="padding:0; overflow:hidden; background:#000;">
+        <video width="100%" height="170" controls style="border-radius:1.2rem; object-fit:cover;">
+            <source src="project3.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <h3>Marketing Concept Project – Creative Campaign Idea</h3>
+<div class="tools">Marketing Strategy · Creative Design · Content Planning</div>
+<p><strong>Description:</strong> A creative marketing project that involved developing a concept for a new product campaign. The project included designing visuals and messaging that communicate the product idea clearly while appealing to a target audience.</p>
+<p class="results"><i class="fas fa-bullhorn"></i> Results: Produced a structured campaign concept that demonstrates the ability to combine creativity with marketing strategy.</p>
+</div>
+
+    </div>
+
+    <div class="section-title">
+        <i class="fas fa-medal"></i>
+        <span>Awards & certificates</span>
+    </div>
+    <div class="card-grid">
+    <div class="cert-card">
+        <div class="card-img" style="background: #d6e4fb;">
+            <img src="adscertificate.jpeg" alt="AI-Powered Performance Ads Certification" style="width:100%; height:100%; object-fit:cover; border-radius:1.2rem;">
+        </div>
+        <div class="cert-title">AI-Powered Performance Ads</div>
+        <div class="issuer"><i class="fas fa-calendar-alt"></i> Issue Date: March 4, 2026</div>
+        <div class="cert-badge"><i class="fas fa-id-card"></i> Certificate ID: 176128264</div>
+    </div>
+    
+    <div class="cert-card">
+        <div class="card-img" style="background: #deebff;">
+            <img src="adssearchcertificate.jpeg" alt="Google Ads Search Certification" style="width:100%; height:100%; object-fit:cover; border-radius:1.2rem;">
+        </div>
+        <div class="cert-title">Google Ads Search Certification</div>
+        <div class="issuer"><i class="fas fa-certificate"></i> Google</div>
+        <div class="cert-badge"><i class="fas fa-check-circle"></i> successfully completed</div>
+    </div>
+    
+    <div class="cert-card">
+        <div class="card-img" style="background: #c7dbf5;">
+            <img src="analyticscertificate.jpeg" alt="Google Analytics Certification" style="width:100%; height:100%; object-fit:cover; border-radius:1.2rem;">
+        </div>
+        <div class="cert-title">Google Analytics Certification</div>
+        <div class="issuer"><i class="fas fa-chart-line"></i> Google</div>
+        <div class="cert-badge"><i class="fas fa-star"></i> successfully completed</div>
+    </div>
+    
+    <div class="cert-card">
+        <div class="card-img" style="background: #b9d2ef;">
+            <img src="AWStegveer.jpg" alt="coding achievement" style="width:100%; height:100%; object-fit:cover; border-radius:1.2rem;">
+        </div>
+        <div class="cert-title">AWS Certified Cloud</div>
+            <div class="issuer"><i class="fas fa-building"></i> Amazon Web Services (2024)</div>
+            <div class="cert-badge"><i class="fas fa-ribbon"></i> achievement: early adopter</div>
+    </div>
+</div>
+
+    <div class="section-title">
+        <i class="fas fa-address-card"></i>
+        <span>Contact & social</span>
+    </div>
+
+    <div class="contact-social-wrapper">
+        <div class="contact-row">
+            <div class="contact-details">
+                <div class="contact-item"><i class="fas fa-user-circle"></i> <span>Tegveer Singh</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i> <span>tegveersahi@gmail.com</span></div>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i> <span>705-896-1576</span></div>
+            </div>
+           <div class="social-links">
+<a href="https://www.linkedin.com/in/tegveer-singh-4b404737b" class="social-icon" target="_blank" aria-label="LinkedIn">
+<i class="fab fa-linkedin"></i>
+</a>    
+</div>
+    </div>
+
+</div>
+</body>
+</html>
